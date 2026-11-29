@@ -1,33 +1,30 @@
-import java.util.Scanner;
-
 public class Main {
 
-    public static int[] capturarCalificaciones() {
+    public static void mostrarOriginal(int calificaciones[]) {
 
-        Scanner sc = new Scanner(System.in);
-
-        int calificaciones[] = new int[10];
+        System.out.println("Calificaciones originales:");
 
         for (int i = 0; i < 10; i++) {
 
-            System.out.print("calificacion del alumno " + (i + 1) + ": ");
-            calificaciones[i] = sc.nextInt();
-
-            while (calificaciones[i] < 0 || calificaciones[i] > 100) {
-
-                System.out.println("Calificacion no valida. Intenta de nuevo.");
-
-                System.out.print("Captura la calificacion del alumno " + (i + 1) + ": ");
-                calificaciones[i] = sc.nextInt();
-            }
+            System.out.println("Alumno " + (i + 1) + ": " + calificaciones[i]);
         }
-
-        return calificaciones;
     }
 
-    public static void mostrarCalificaciones(int calificaciones[]) {
+    public static void aplicarCurva(int calificaciones[]) {
 
-        System.out.println("\nCalificaciones capturadas:");
+        for (int i = 0; i < 10; i++) {
+
+            calificaciones[i] = calificaciones[i] + 5;
+
+            if (calificaciones[i] > 100) {
+                calificaciones[i] = 100;
+            }
+        }
+    }
+
+    public static void mostrarModificado(int calificaciones[]) {
+
+        System.out.println("\nCalificaciones con la curva:");
 
         for (int i = 0; i < 10; i++) {
 
@@ -49,31 +46,18 @@ public class Main {
         return aprobados;
     }
 
-    public static int contarReprobados(int calificaciones[]) {
-
-        int reprobados = 0;
-
-        for (int i = 0; i < 10; i++) {
-
-            if (calificaciones[i] < 70) {
-                reprobados++;
-            }
-        }
-
-        return reprobados;
-    }
-
     public static void main(String[] args) {
 
-        int calificaciones[] = capturarCalificaciones();
+        int[] calificaciones = {55, 68, 72, 90, 61, 98, 45, 77, 83, 59};
 
-        mostrarCalificaciones(calificaciones);
+        mostrarOriginal(calificaciones);
+
+        aplicarCurva(calificaciones);
+
+        mostrarModificado(calificaciones);
 
         int aprobados = contarAprobados(calificaciones);
 
-        int reprobados = contarReprobados(calificaciones);
-
-        System.out.println("\nAlumnos aprobados: " + aprobados);
-        System.out.println("Alumnos reprobados: " + reprobados);
+        System.out.println("\nAprobados despues de la curva: " + aprobados);
     }
 }
